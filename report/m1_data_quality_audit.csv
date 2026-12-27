@@ -1,0 +1,6 @@
+Issue,Rows Before,Rows Affected,Rows After,Fix Applied
+Mixed UTC & IST timestamps (Q11),340249,0,340249,"Detected 102,224 legacy_pos UTC rows (ending in Z) and converted to IST (+05:30)"
+Duplicate order rows (Q10),340249,3702,336547,Deduplicated on order_id keeping earliest created_at_ist
+Refunds stored as negative rows,336547,10005,326542,"Separated 10,005 REFUNDED rows, stripped '-R', and joined refund_amt to parent orders"
+Test orders,326542,900,325642,Dropped rows where is_test == True
+Inconsistent city spellings,325642,0,325642,"Standardized into 4 cities: ['Bengaluru', 'Gurugram', 'Hyderabad', 'Mumbai']"
